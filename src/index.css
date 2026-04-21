@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 transition-colors duration-200 ease-in-out;
+  }
+  
+  .dark body {
+    @apply bg-gray-900 text-gray-100;
+  }
+}
+
+/* Custom overwrites for BlockNote */
+.bn-container[data-color-scheme="dark"] {
+  --bn-colors-editor-background: transparent;
+  --bn-colors-menu-background: #1f2937;
+  --bn-colors-menu-text: #e5e7eb;
+}
+
+.bn-container[data-color-scheme="light"] {
+  --bn-colors-editor-background: transparent;
+}
+
+/* Custom Scrollbar Styles */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 4px; /* For horizontal scrollbars like the filter section */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border-radius: 20px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #475569;
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: #64748b;
+}
+
+/* Specific fix for horizontal scroll avoiding untidiness */
+.custom-scrollbar-horizontal::-webkit-scrollbar {
+  height: 0px; /* Hide completely or make super thin */
+}
+.custom-scrollbar-horizontal {
+  scrollbar-width: none; /* Firefox */
+}
